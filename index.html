@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joaquin Ovalle — Ingeniero Comercial</title>
+  <meta name="description" content="Creatividad, liderazgo, ventas e inteligencia artificial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --abyss: #0a0a0f;
+      --copper: #c8956c;
+      --linen: #f0ece4;
+      --graphite: #3d3d4a;
+      --mist: #8a8a96;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--abyss);
+      color: var(--linen);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero__name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3rem, 10vw, 7.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--linen);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero__name span {
+      display: block;
+      color: var(--copper);
+      font-size: 0.42em;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      margin-top: 0.3em;
+    }
+
+    .hero__tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 400;
+      color: var(--mist);
+      max-width: 480px;
+      margin-top: 0.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.2s;
+    }
+
+    .hero__scroll span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--copper), transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ─── Section shared ─── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--graphite);
+    }
+
+    /* ─── About ─── */
+    .about__text {
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      color: var(--linen);
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    .about__text em {
+      font-style: italic;
+      color: var(--copper);
+    }
+
+    /* ─── Pillars ─── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--graphite);
+      margin-top: 3rem;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .pillars.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pillar {
+      background: var(--abyss);
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+
+    .pillar__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--linen);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar__desc {
+      font-size: 0.9rem;
+      color: var(--mist);
+      line-height: 1.6;
+    }
+
+    .pillar:hover {
+      background: var(--graphite);
+      transition: background 0.3s ease;
+    }
+
+    /* ─── AI Section ─── */
+    .ai-section {
+      text-align: center;
+      padding: 8rem 2rem;
+    }
+
+    .ai-section__highlight {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.1;
+      color: var(--linen);
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-section__highlight em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--copper), #d4a574);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Contact ─── */
+    .contact {
+      text-align: center;
+      padding: 8rem 2rem 10rem;
+    }
+
+    .contact__heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--linen);
+      margin-bottom: 1rem;
+    }
+
+    .contact__sub {
+      font-size: 1.05rem;
+      color: var(--mist);
+      margin-bottom: 3rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact__buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn--primary {
+      background: var(--copper);
+      color: var(--abyss);
+    }
+
+    .btn--primary:hover {
+      background: #d4a574;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 149, 108, 0.25);
+    }
+
+    .btn--secondary {
+      background: transparent;
+      color: var(--linen);
+      border: 1px solid var(--graphite);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--graphite);
+    }
+
+    .footer__copy {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--mist);
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Reduced motion ─── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero__eyebrow,
+      .hero__name,
+      .hero__tagline,
+      .hero__scroll,
+      .reveal,
+      .pillars {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ─── Focus visible ─── */
+    :focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 3px;
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 640px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .contact {
+        padding: 5rem 1.5rem 6rem;
+      }
+
+      .contact__buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="hero__eyebrow">Ingeniero Comercial</p>
+      <h1 class="hero__name">
+        Joaquin
+        <span>Ovalle</span>
+      </h1>
+      <p class="hero__tagline">Creatividad, liderazgo y ventas — con foco en inteligencia artificial.</p>
+      <div class="hero__scroll">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section>
+      <div class="section-label reveal">Sobre mí</div>
+      <p class="about__text reveal">
+        Combino formación comercial con una obsesión por la <em>creatividad</em> aplicada. Creo que las mejores estrategias nacen cuando el pensamiento analítico se cruza con la intuición — y que la <em>inteligencia artificial</em> es el amplificador definitivo de esa ecuación.
+      </p>
+    </section>
+
+    <!-- Pillars -->
+    <section>
+      <div class="section-label reveal">Lo que hago</div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3 class="pillar__title">Creatividad</h3>
+          <p class="pillar__desc">Resolver problemas con ideas que no parecen obvias hasta que funcionan.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="pillar__title">Liderazgo</h3>
+          <p class="pillar__desc">Construir equipos que entienden el porqué antes del cómo.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="pillar__title">Ventas</h3>
+          <p class="pillar__desc">Conectar productos con personas a través de historias que cierran.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="pillar__title">IA aplicada</h3>
+          <p class="pillar__desc">Herramientas que multiplican capacidad, no que reemplazan criterio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Section -->
+    <section class="ai-section">
+      <h2 class="ai-section__highlight reveal">
+        Donde la tecnología <em>encuentra</em> la estrategia
+      </h2>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+      <h2 class="contact__heading reveal">Hablemos</h2>
+      <p class="contact__sub reveal">Si tenés un proyecto, una idea o simplemente querés conversar — escribime.</p>
+      <div class="contact__buttons reveal">
+        <a href="mailto:joaquinovalle1597@gmail.com" class="btn btn--primary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Enviar email
+        </a>
+        <a href="https://www.instagram.com/joaquinovallel/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          Instagram
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer__copy">© 2026 Joaquin Ovalle</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .pillars').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
